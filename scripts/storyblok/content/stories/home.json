@@ -274,7 +274,8 @@
           }
         ],
         "cta_label": "Voir toute la gamme et les prix",
-        "cta_link": "/pages/notre-gamme"
+        "cta_link": "/pages/notre-gamme",
+        "illustration_layout": "background"
       },
       {
         "_uid": "4070ea02-4cc3-0b5f-1f31-be62777cc6d4",

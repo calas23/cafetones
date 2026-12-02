@@ -3,7 +3,7 @@ import { storyblokEditable } from "@storyblok/react/rsc";
 import { FontLink } from "@/components/FontLink";
 import { ALL_FONTS, badgeStyle, blockTextStyle, inlineTextStyle } from "@/lib/fonts";
 import { PricingToggle } from "./PricingToggle";
-import { Illustration, type IllustrationProps } from "@/components/Illustration";
+import { Illustration, illustrationIsBackground, type IllustrationProps } from "@/components/Illustration";
 import { fmt } from "@/lib/text";
 import { pxOr } from "@/lib/num";
 import { assetUrl, imageUrl, type SbAsset, type SbBlok } from "@/lib/types";
@@ -197,12 +197,16 @@ export function ProductsHomeSection({ blok }: { blok: ProductsSectionBlok }) {
   // « Taille des photos (%) » : multiplicateur de la hauteur de la zone image des cartes (css/home.css).
   const rawImg = blok.image_scale;
   const imgScale = rawImg === undefined || rawImg === null || String(rawImg).trim() === "" ? 100 : pxOr(rawImg as string | number, 100, 50, 250);
+  // « Illustration — disposition » : en fond de section, l'image est rendue dans la section, derrière
+  // le titre et les cartes (classe section--illustration-bg) ; sinon à côté du titre, comme ailleurs.
+  const illustrationBg = illustrationIsBackground(blok);
   return (
-    <section className="section" style={{ backgroundColor: "var(--color-white)" }} {...storyblokEditable(blok)}>
+    <section className={`section${illustrationBg ? " section--illustration-bg" : ""}`} style={{ backgroundColor: "var(--color-white)" }} {...storyblokEditable(blok)}>
       <FontLink href={badge.href} />
       <FontLink href={title.href} />
       <FontLink href={subtitle.href} />
       <FontLink href={cta.href} />
+      {illustrationBg ? <Illustration {...blok} /> : null}
       <div className="container">
         <div
           className="text-center animate-on-scroll"
@@ -213,7 +217,7 @@ export function ProductsHomeSection({ blok }: { blok: ProductsSectionBlok }) {
           {blok.subtitle ? (
             <p className="text-muted sb-subtitle" style={{ maxWidth: "560px", margin: "1rem auto 0", ...subtitle.style }}>{fmt(blok.subtitle)}</p>
           ) : null}
-          <Illustration {...blok} />
+          {illustrationBg ? null : <Illustration {...blok} />}
         </div>
 
         <div className="home-products" style={imgScale !== 100 ? ({ "--card-img-scale": imgScale / 100 } as CSSProperties) : undefined}>
