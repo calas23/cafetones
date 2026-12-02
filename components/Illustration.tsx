@@ -12,21 +12,26 @@ export type IllustrationProps = {
   illustration_left_width?: string | number; // px, vide = 120
   illustration_left_opacity?: string | number; // %, vide = 100
   illustration_left_flip?: boolean;
+  illustration_left_offset?: string | number; // px, écart avec le titre : + = plus loin, − = plus près (vide = 0)
   illustration_image?: SbAsset; // côté droit
   illustration_width?: string | number;
   illustration_opacity?: string | number;
   illustration_flip?: boolean;
+  illustration_offset?: string | number;
   illustration_position?: string; // ancien champ, non proposé dans Storyblok
 };
 
-type SideProps = { position: string; image: string; width?: string | number; opacity?: string | number; flip?: boolean };
+type SideProps = { position: string; image: string; width?: string | number; opacity?: string | number; flip?: boolean; offset?: string | number };
 
-function Side({ position, image, width: rawW, opacity: rawO, flip }: SideProps) {
+function Side({ position, image, width: rawW, opacity: rawO, flip, offset: rawOff }: SideProps) {
   const width = rawW === undefined || rawW === null || String(rawW).trim() === "" ? 0 : pxOr(rawW, 0, 40, 1000);
   const opacity = rawO === undefined || rawO === null || String(rawO).trim() === "" ? 100 : pxOr(rawO, 100, 5, 100);
   const style: Record<string, string | number> = {};
   if (width) style.width = `${width}px`;
   if (opacity !== 100) style.opacity = opacity / 100;
+  // « Écart avec le titre » : décale l'image vers l'extérieur (+) ou vers le titre (−), css/illustrations.css.
+  const offset = pxOr(rawOff, 0, -800, 800);
+  if (offset) style["--ill-offset"] = `${offset}px`;
   return (
     <div
       className={`illustration illustration--${position} illustration--image${flip ? " illustration--flip" : ""}`}
@@ -50,8 +55,8 @@ export function Illustration(p: IllustrationProps) {
   const rightPosition = !left && legacy ? legacy : "right";
   return (
     <>
-      {left ? <Side position="left" image={left} width={p.illustration_left_width} opacity={p.illustration_left_opacity} flip={p.illustration_left_flip} /> : null}
-      {right ? <Side position={rightPosition} image={right} width={p.illustration_width} opacity={p.illustration_opacity} flip={p.illustration_flip} /> : null}
+      {left ? <Side position="left" image={left} width={p.illustration_left_width} opacity={p.illustration_left_opacity} flip={p.illustration_left_flip} offset={p.illustration_left_offset} /> : null}
+      {right ? <Side position={rightPosition} image={right} width={p.illustration_width} opacity={p.illustration_opacity} flip={p.illustration_flip} offset={p.illustration_offset} /> : null}
     </>
   );
 }

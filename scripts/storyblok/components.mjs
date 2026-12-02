@@ -64,6 +64,9 @@ const ILLUSTRATION_FIELDS = {
   illustration_left_flip: boolean("Illustration gauche — miroir horizontal", {
     description: "Retourne l'image de gauche à droite.",
   }),
+  illustration_left_offset: number("Illustration gauche — écart avec le titre (px)", {
+    description: "Éloigne l'image du titre (nombre positif, ex. 100) ou la rapproche (nombre négatif, ex. -150). Vide = position actuelle. Entre -800 et 800.",
+  }),
   illustration_image: asset("Illustration droite — image", {
     description: "Image (photo ou PNG à fond transparent) affichée à droite du titre de la section, sur ordinateur (masquée sur mobile). Vide = rien à droite.",
   }),
@@ -75,6 +78,9 @@ const ILLUSTRATION_FIELDS = {
   }),
   illustration_flip: boolean("Illustration droite — miroir horizontal", {
     description: "Retourne l'image de gauche à droite, par exemple pour orienter une tasse vers le texte.",
+  }),
+  illustration_offset: number("Illustration droite — écart avec le titre (px)", {
+    description: "Éloigne l'image du titre (nombre positif, ex. 100) ou la rapproche (nombre négatif, ex. -150). Vide = position actuelle. Entre -800 et 800.",
   }),
 };
 
