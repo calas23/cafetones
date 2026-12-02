@@ -47,6 +47,12 @@
   transform: scaleX(-1);
 }
 
+/* Le titre, le badge et le sous-titre restent devant l'illustration quand elle les chevauche. */
+:has(> .illustration) > :not(.illustration) {
+  position: relative;
+  z-index: 1;
+}
+
 /* Masquer sur mobile */
 @media (max-width: 768px) {
   .illustration {

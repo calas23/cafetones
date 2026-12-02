@@ -56,7 +56,7 @@ const ILLUSTRATION_FIELDS = {
     description: "Image (photo ou PNG à fond transparent) affichée à gauche du titre de la section, sur ordinateur (masquée sur mobile). Vide = rien à gauche.",
   }),
   illustration_left_width: number("Illustration gauche — largeur (px)", {
-    description: "Vide = 120. Entre 40 et 600.",
+    description: "Vide = 120. Entre 40 et 1000.",
   }),
   illustration_left_opacity: number("Illustration gauche — opacité (%)", {
     description: "100 = opaque (défaut), 30 = très transparente. Entre 5 et 100.",
@@ -68,7 +68,7 @@ const ILLUSTRATION_FIELDS = {
     description: "Image (photo ou PNG à fond transparent) affichée à droite du titre de la section, sur ordinateur (masquée sur mobile). Vide = rien à droite.",
   }),
   illustration_width: number("Illustration droite — largeur (px)", {
-    description: "Vide = 120. Entre 40 et 600.",
+    description: "Vide = 120. Entre 40 et 1000.",
   }),
   illustration_opacity: number("Illustration droite — opacité (%)", {
     description: "100 = opaque (défaut), 30 = très transparente. Entre 5 et 100.",

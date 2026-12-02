@@ -22,7 +22,7 @@ export type IllustrationProps = {
 type SideProps = { position: string; image: string; width?: string | number; opacity?: string | number; flip?: boolean };
 
 function Side({ position, image, width: rawW, opacity: rawO, flip }: SideProps) {
-  const width = rawW === undefined || rawW === null || String(rawW).trim() === "" ? 0 : pxOr(rawW, 0, 40, 600);
+  const width = rawW === undefined || rawW === null || String(rawW).trim() === "" ? 0 : pxOr(rawW, 0, 40, 1000);
   const opacity = rawO === undefined || rawO === null || String(rawO).trim() === "" ? 100 : pxOr(rawO, 100, 5, 100);
   const style: Record<string, string | number> = {};
   if (width) style.width = `${width}px`;
@@ -40,9 +40,11 @@ function Side({ position, image, width: rawW, opacity: rawO, flip }: SideProps) 
 }
 
 export function Illustration(p: IllustrationProps) {
-  // Illustrations affichées entre 120 et 400 px : 800 px suffisent, écrans Retina compris.
-  const left = imageUrl(p.illustration_left_image, 800);
-  const right = imageUrl(p.illustration_image, 800);
+  // Image servie au double de sa largeur affichée (écrans Retina), 800 px au moins : 800 px jusqu'à
+  // 400 px de large, l'original (2048 px au plus) pour une illustration agrandie.
+  const src = (w?: string | number) => Math.max(800, 2 * pxOr(w ?? "", 120, 40, 1000));
+  const left = imageUrl(p.illustration_left_image, src(p.illustration_left_width));
+  const right = imageUrl(p.illustration_image, src(p.illustration_width));
   if (!left && !right) return null;
   const legacy = p.illustration_position === "left" || p.illustration_position === "corner-br" ? p.illustration_position : "";
   const rightPosition = !left && legacy ? legacy : "right";

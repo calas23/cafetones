@@ -118,6 +118,8 @@ main.page-home .home-universe-card__content p {
   margin-bottom: 1.5rem;
 }
 main.page-home .home-products {
+  position: relative; /* cartes devant l'illustration de la section si elle descend jusqu'à elles */
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
