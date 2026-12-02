@@ -47,32 +47,6 @@
   transform: scaleX(-1);
 }
 
-/* « Disposition : en fond de section » (illustration_layout = background) : l'image est grande (900 px
-   par défaut, « largeur (px) » jusqu'à 1600), centrée verticalement dans la section et posée contre son
-   bord gauche ou droit ; le contenu de la section (.container) passe au-dessus. Ce qui dépasse est coupé. */
-.section--illustration-bg {
-  position: relative;
-  overflow: hidden;
-}
-
-.section--illustration-bg > .container {
-  position: relative;
-  z-index: 1;
-}
-
-.illustration--bg {
-  width: 900px;
-  max-width: 70vw;
-}
-
-.illustration--bg.illustration--left {
-  left: -4%;
-}
-
-.illustration--bg.illustration--right {
-  right: -4%;
-}
-
 /* Masquer sur mobile */
 @media (max-width: 768px) {
   .illustration {

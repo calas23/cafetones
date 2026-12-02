@@ -833,12 +833,6 @@ export const COMPONENTS = [
       title: text("Titre"),
       subtitle: textarea("Sous-titre"),
       ...ILLUSTRATION_FIELDS,
-      illustration_layout: option("Illustration — disposition", [
-        ["beside", "À côté du titre (défaut)"],
-        ["background", "En fond de section : grande, derrière le titre et les cartes"],
-      ], {
-        description: "« En fond de section » : l'illustration gauche (et/ou droite) est agrandie (900 px, ou « largeur (px) » jusqu'à 1600), centrée verticalement dans la section et collée au bord ; les cartes passent au-dessus. Masquée sur mobile.",
-      }),
       products: bloks("Produits", ["product_card"]),
       image_scale: number("Taille des photos (%)", {
         description: "Hauteur de la zone photo des cartes. 100 = actuelle, 150 = photos une fois et demie plus grandes. Entre 50 et 250.",
