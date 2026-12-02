@@ -9,14 +9,15 @@
 }
 
 /* Positionnement */
+/* --ill-offset : « Écart avec le titre (px) » (+ = vers le bord, − = vers le titre), 0 par défaut */
 .illustration--right {
-  right: -10px;
+  right: calc(-10px - var(--ill-offset, 0px));
   top: 50%;
   transform: translateY(-50%);
 }
 
 .illustration--left {
-  left: -10px;
+  left: calc(-10px - var(--ill-offset, 0px));
   top: 50%;
   transform: translateY(-50%);
 }
